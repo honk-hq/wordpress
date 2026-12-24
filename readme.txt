@@ -4,7 +4,7 @@ Tags: notifications, woocommerce, security, contact form, monitoring
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -170,6 +170,10 @@ The option appears once your API key is saved, if your Honk! Honk! server suppor
 7. Many failed sign-ins as one episode in Honk! Honk!, closed by its all-clear.
 
 == Changelog ==
+
+= 0.3.1 =
+* Tested with WordPress 7.2 and PHP 8.6.
+* No PHP warning on PHP 8.5 and later when a notification's extra data has a number that isn't valid (NAN).
 
 = 0.3.0 =
 * Honk Me is now Honk! Honk!: same plugin, same settings, new name.

@@ -7,6 +7,8 @@ each entry in short.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-24
+
 ### Changed
 - Tested with WordPress 7.2 and on PHP 8.5 and 8.6.
 

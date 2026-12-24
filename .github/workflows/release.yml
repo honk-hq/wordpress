@@ -66,7 +66,7 @@ jobs:
       - name: Deploy to WordPress.org (trunk, tags/${{ needs.verify.outputs.version }}, assets)
         id: deploy
         if: needs.verify.outputs.prerelease != 'true'
-        uses: 10up/action-wordpress-plugin-deploy@stable
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
         with:
           generate-zip: true
         env:

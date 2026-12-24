@@ -75,6 +75,7 @@ class PayloadTest extends Honk_Test_Case {
 				'ok'       => true,
 				'total'    => 84.5,
 				'nan'      => NAN,
+				'inf'      => -INF,
 				'html'     => '<b>Paid</b> &amp; shipped',
 				'long'     => str_repeat( 'a', 600 ),
 				'nested'   => array( 1, 2 ),
@@ -85,6 +86,7 @@ class PayloadTest extends Honk_Test_Case {
 		$this->assertTrue( $meta['ok'] );
 		$this->assertSame( 84.5, $meta['total'] );
 		$this->assertSame( 'NAN', $meta['nan'] );
+		$this->assertSame( '-INF', $meta['inf'] );
 		$this->assertSame( 'Paid & shipped', $meta['html'] );
 		$this->assertSame( 600, strlen( $meta['long'] ), 'the server shortens long values' );
 		$this->assertArrayNotHasKey( 'nested', $meta );

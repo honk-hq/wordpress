@@ -35,6 +35,7 @@ abstract class Honk_Test_Case extends \PHPUnit\Framework\TestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
+		$this->ignore_vendor_deprecations();
 		Monkey\setUp();
 
 		$this->options    = array();
@@ -252,7 +253,25 @@ abstract class Honk_Test_Case extends \PHPUnit\Framework\TestCase {
 
 	protected function tearDown(): void {
 		Monkey\tearDown();
+		restore_error_handler();
 		parent::tearDown();
+	}
+
+	/**
+	 * PHPUnit turns deprecations into exceptions. The plugin's own stay so; those of the test
+	 * libraries (Mockery on PHP 8.6) don't fail a test.
+	 */
+	private function ignore_vendor_deprecations() {
+		$vendor   = dirname( __DIR__ ) . '/vendor/';
+		$previous = null;
+		$previous = set_error_handler(
+			function ( $type, $message, $file, $line ) use ( $vendor, &$previous ) {
+				if ( E_DEPRECATED === $type && 0 === strpos( $file, $vendor ) ) {
+					return true;
+				}
+				return $previous ? $previous( $type, $message, $file, $line ) : false;
+			}
+		);
 	}
 
 	/**

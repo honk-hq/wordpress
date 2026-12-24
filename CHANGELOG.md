@@ -7,6 +7,12 @@ each entry in short.
 
 ## [Unreleased]
 
+### Changed
+- Tested with WordPress 7.2 and on PHP 8.5 and 8.6.
+
+### Fixed
+- A `NAN` number in a notification's metadata no longer raises a PHP warning on PHP 8.5 and later.
+
 ## [0.3.0] - 2026-11-19
 
 The first release from this repository on WordPress.org, where the listing `honk-me` already had

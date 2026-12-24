@@ -255,7 +255,8 @@ final class Honk_Payload {
 			if ( is_bool( $value ) || is_int( $value ) ) {
 				$out[ $key ] = $value;
 			} elseif ( is_float( $value ) ) {
-				$out[ $key ] = is_finite( $value ) ? $value : (string) $value;
+				// JSON has no NAN or INF; casting NAN to a string warns since PHP 8.5.
+				$out[ $key ] = is_finite( $value ) ? $value : ( is_nan( $value ) ? 'NAN' : (string) $value );
 			} elseif ( is_scalar( $value ) ) {
 				$text = self::plain( $value, true );
 				if ( '' !== $text ) {

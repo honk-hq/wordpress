@@ -224,7 +224,9 @@ trait Honk_Scenarios {
 		) as $class => $props ) {
 			foreach ( $props as $prop ) {
 				$p = new ReflectionProperty( $class, $prop );
-				$p->setAccessible( true );
+				if ( PHP_VERSION_ID < 80100 ) {
+					$p->setAccessible( true ); // No effect since PHP 8.1, deprecated in 8.5.
+				}
 				$p->setValue( null, array() );
 			}
 		}
@@ -496,7 +498,9 @@ trait Honk_Scenarios {
 				$path = tempnam( sys_get_temp_dir(), 'honk' );
 				file_put_contents( $path, 'after' );
 				$p = new ReflectionProperty( 'Honk_Module_Security', 'editing' );
-				$p->setAccessible( true );
+				if ( PHP_VERSION_ID < 80100 ) {
+					$p->setAccessible( true ); // No effect since PHP 8.1, deprecated in 8.5.
+				}
 				$p->setValue(
 					null,
 					array(

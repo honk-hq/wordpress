@@ -10,7 +10,7 @@ the web.
 - WordPress.org slug: **`honk-me`**, name "Honk! Honk! – Notifications for Sites, Shops and Forms",
   main file `honk-me.php`, text domain `honk-me`. Options and code keep the `honk_` / `Honk_`
   prefix.
-- PHP 7.4+, WordPress 6.4+ (tested up to 7.1), WooCommerce optional (HPOS and block checkout
+- PHP 7.4+, WordPress 6.4+ (tested up to 7.2), WooCommerce optional (HPOS and block checkout
   compatible). No Composer runtime dependencies: requests go through the WordPress HTTP API.
 - GPL-2.0-or-later. The user-facing documentation is [`readme.txt`](readme.txt) (the
   WordPress.org page).
